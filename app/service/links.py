@@ -1,3 +1,4 @@
+
 """กฎทางธุรกิจของลิงก์สั้น: ตรวจ URL, สร้างรหัส, นับคลิก"""
 
 import secrets
@@ -6,7 +7,7 @@ from datetime import datetime, timezone
 
 from app.repository import Link, LinkRepository
 
-ALPHABET = string.ascii_letters + string.digits  # ตัวอักษรที่ใช้สร้างรหัสลิงก์
+ALPHABET = string.ascii_letters + string.digits
 CODE_LENGTH = 6
 
 
@@ -28,20 +29,32 @@ class LinkService:
 
     def create(self, url: str) -> Link:
         """ตรวจ URL แล้วสร้างลิงก์ใหม่"""
-        # TODO: ถ้า url ไม่ขึ้นต้นด้วย http:// หรือ https:// ให้
-        #       raise InvalidUrlError("URL ต้องขึ้นต้นด้วย http:// หรือ https://")
-        # TODO: สร้าง Link(code=self._new_code(), url=url, clicks=0,
-        #       created_at=datetime.now(timezone.utc).isoformat()) แล้ว self.repo.add(link) และ return link
-        raise NotImplementedError
+        if not url.startswith(("http://", "https://")):
+            raise InvalidUrlError("URL ต้องขึ้นต้นด้วย http:// หรือ https://")
+
+        link = Link(
+            code=self._new_code(),
+            url=url,
+            clicks=0,
+            created_at=datetime.now(timezone.utc).isoformat(),
+        )
+
+        self.repo.add(link)
+        return link
 
     def get(self, code: str) -> Link:
-        # TODO: link = self.repo.get(code) ถ้าเป็น None ให้ raise LinkNotFoundError("ไม่พบลิงก์นี้")
-        raise NotImplementedError
+        link = self.repo.get(code)
+
+        if link is None:
+            raise LinkNotFoundError("ไม่พบลิงก์นี้")
+
+        return link
 
     def follow(self, code: str) -> str:
         """คืน URL จริงของรหัสนี้ และนับคลิกเพิ่ม 1"""
-        # TODO: ใช้ self.get(code) (จะได้ข้อผิดพลาดเดียวกันเมื่อไม่พบ) แล้วเรียก repo.increment_clicks
-        raise NotImplementedError
+        link = self.get(code)
+        self.repo.increment_clicks(code)
+        return link.url
 
     def check_storage(self) -> None:
         """ใช้โดย /healthz: โยน exception ถ้าที่เก็บข้อมูลใช้งานไม่ได้"""
@@ -50,6 +63,10 @@ class LinkService:
     def _new_code(self) -> str:
         """สุ่มรหัสยาว 6 ตัวอักษร ถ้าบังเอิญซ้ำกับที่มีอยู่ก็สุ่มใหม่"""
         while True:
-            code = "".join(secrets.choice(ALPHABET) for _ in range(CODE_LENGTH))
+            code = "".join(
+                secrets.choice(ALPHABET)
+                for _ in range(CODE_LENGTH)
+            )
+
             if self.repo.get(code) is None:
                 return code

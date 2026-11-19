@@ -1,3 +1,4 @@
+# app/api/deps.py
 """ฟังก์ชันที่ FastAPI ใช้ส่ง LinkService ให้แต่ละ endpoint (dependency)"""
 
 from fastapi import Request

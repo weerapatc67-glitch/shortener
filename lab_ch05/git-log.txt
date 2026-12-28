@@ -1,0 +1,13 @@
+*   51f6463 (HEAD -> main) merge: รวม feat/ci เข้า main หลัง verify ผ่าน
+|\  
+| * fe4a819 (feat/ci) fix(casc): จัดการเยื้อง - script ใน jobs ให้ถูกต้อง
+| * f32b9f3 Revert "test: จงใจใส่ unused import ให้ lint พัง"
+| * 53d5cfa test: จงใจใส่ unused import ให้ lint พัง
+| * d43018f ci: ตั้ง timeout, pollSCM และ tag ของ image
+| * 6061870 ci: เพิ่ม job shortener-ci ใน JCasC
+| * 9b79492 ci: เพิ่ม job shortener-ci ใน JCasC
+| * c192113 chore: เพิ่มโครงสำหรับ lab บทที่ 5
+|/  
+*   b1d66f5 (origin/main) Merge pull request #4 from weerapatc67-glitch/feat/container
+|\  
+| * aaa09a0 (origin/feat/container) feat: รันแอปในคอนเทนเนอร์คู่กับ Redis ด้วย docker compose

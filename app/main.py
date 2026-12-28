@@ -1,3 +1,4 @@
+import os
 """จุดเริ่มของแอป: อ่าน config → ตั้ง log → ประกอบ repository + service + api
 
 รันด้วย:  uvicorn app.main:app --port 8000 --no-access-log   (หรือ make run)

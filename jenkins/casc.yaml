@@ -42,11 +42,8 @@ jobs:
           }
         }
       }
-  # job CI ของแอปลิงก์สั้น: ดึงโค้ดจาก git แล้วทำตาม Jenkinsfile ใน repo
-  # APP_REPO_URL เป็นได้ทั้ง URL ของ GitHub หรือ file:///repos/shortener (repo บนเครื่องที่ mount เข้ามา)
-  - script: |
+- script: |
       pipelineJob('shortener-ci') {
-        description('CI ของแอปลิงก์สั้น: Checkout → Lint → Test → Build Image')
         definition {
           cpsScm {
             scm {
